@@ -1,0 +1,99 @@
+# Hermes Agent Configuration Template
+# Copy this to ~/.hermes/config.yaml and customize
+
+# Agent settings
+agent:
+  name: "My AI Agent"
+  version: "1.0.0"
+
+# LLM Providers
+providers:
+  # Primary provider (e.g., Xiaomi MiMo)
+  primary:
+    type: "openai"
+    base_url: "https://api.example.com/v1"
+    api_key: "your-api-key-here"
+    models:
+      - "model-name-1"
+      - "model-name-2"
+  
+  # Fallback provider (e.g., NVIDIA NIM)
+  fallback:
+    type: "openai"
+    base_url: "https://integrate.api.nvidia.com/v1"
+    api_key: "your-nvidia-api-key"
+    models:
+      - "deepseek-ai/deepseek-v4-flash"
+      - "qwen/qwen3-coder"
+  
+  # Backup provider (e.g., OpenRouter)
+  backup:
+    type: "openai"
+    base_url: "https://openrouter.ai/api/v1"
+    api_key: "your-openrouter-key"
+    models:
+      - "anthropic/claude-sonnet-4"
+
+# Model selection
+model:
+  primary: "primary/model-name-1"
+  fallback: "fallback/deepseek-ai/deepseek-v4-flash"
+  backup: "backup/anthropic/claude-sonnet-4"
+
+# Telegram integration
+telegram:
+  enabled: true
+  bot_token: "your-bot-token"
+  allowed_users:
+    - "your-telegram-user-id"
+  webhook:
+    enabled: false
+    url: ""
+
+# Tools configuration
+tools:
+  terminal:
+    enabled: true
+    timeout: 300
+  browser:
+    enabled: true
+    persistent: true
+  file:
+    enabled: true
+  web:
+    enabled: true
+
+# Gateway settings
+gateway:
+  host: "0.0.0.0"
+  port: 20128
+  debug: false
+
+# Logging
+logging:
+  level: "INFO"
+  file: "~/.hermes/logs/hermes.log"
+  max_size: "10MB"
+  backup_count: 5
+
+# Memory settings
+memory:
+  max_entries: 1000
+  auto_save: true
+  categories:
+    - "user"
+    - "memory"
+    - "environment"
+
+# Skills settings
+skills:
+  auto_load: true
+  directories:
+    - "~/.hermes/skills"
+    - "./skills"
+
+# Security
+security:
+  credential_encryption: true
+  log_sanitization: true
+  sandbox_mode: false
